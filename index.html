@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<title>StreamHub — Live TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#121722;--panel2:#192130;--line:#273142;--muted:#98a4b7;--text:#f4f7fb;--accent:#7c9cff;--accent2:#a9bbff;--good:#55d6a2;--danger:#ff737d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px "DM Sans",sans-serif}button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex;flex-direction:column}.topbar{height:70px;padding:0 26px;display:flex;align-items:center;gap:24px;border-bottom:1px solid var(--line);background:#0e121a;position:sticky;top:0;z-index:5}.brand{font:800 21px Manrope,sans-serif;letter-spacing:-.8px;white-space:nowrap}.brand span{color:var(--accent)}.topmeta{color:var(--muted);font-size:12px}.topspacer{flex:1}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);background:transparent}.pill:hover{border-color:var(--accent);color:white}.main{width:min(1500px,100%);margin:0 auto;padding:24px 26px 40px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;gap:16px}.eyebrow{color:var(--accent2);text-transform:uppercase;font-weight:700;letter-spacing:1.5px;font-size:10px}.welcome h1{font:800 clamp(24px,3vw,34px) Manrope;margin:5px 0 4px;letter-spacing:-1.1px}.sub{color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);gap:18px;align-items:start}.player-card,.list-card,.settings-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.player-wrap{background:#05070b;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center}.player-wrap video{width:100%;height:100%;object-fit:contain;background:#05070b}.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse at center,#1b2740 0,#080b11 65%)}.playmark{width:58px;height:58px;border:1px solid #52658d;border-radius:50%;display:grid;place-items:center;font-size:23px;color:var(--accent2);margin-bottom:13px}.placeholder strong{font:700 17px Manrope}.placeholder p{max-width:400px;color:var(--muted);line-height:1.55}.nowplaying{padding:15px 18px;display:flex;align-items:center;gap:12px}.channel-logo{width:42px;height:42px;flex:0 0 42px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;overflow:hidden;color:var(--accent2);font-weight:700}.channel-logo img{width:100%;height:100%;object-fit:contain;padding:4px}.nowtext{min-width:0;flex:1}.nowtext strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.nowtext small{color:var(--muted)}.status{font-size:11px;color:var(--good);white-space:nowrap}.toolbar{padding:14px 16px;border-top:1px solid var(--line);display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:9px 12px;font-weight:600}.btn:hover{border-color:#647ba9}.btn.primary{background:var(--accent);color:#08101f;border-color:var(--accent);font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}.list-card{min-height:540px}.list-head{padding:17px 17px 12px;border-bottom:1px solid var(--line)}.list-head h2{font:700 16px Manrope;margin:0 0 12px}.search{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0d121b;color:white;outline:none}.search:focus{border-color:var(--accent)}.filters{display:flex;gap:7px;overflow:auto;padding:12px 15px;border-bottom:1px solid var(--line);scrollbar-width:thin}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:7px 11px;white-space:nowrap;font-size:12px}.filter.active{background:#263454;color:#e9efff;border-color:#526da7}.channel-list{max-height:500px;overflow:auto}.channel{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px;border:0;border-bottom:1px solid #202938;background:transparent;color:var(--text)}.channel{cursor:pointer}.channel:hover,.channel.selected{background:#1b2638}.channel:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.list-note{padding:10px 14px;color:var(--muted);font-size:11px;text-align:center}.channel .channel-logo{width:36px;height:36px;flex-basis:36px;border-radius:8px}.channel-info{min-width:0;flex:1}.channel-info strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}.channel-info small{color:var(--muted);font-size:11px}.fav{background:transparent;border:0;color:#718096;font-size:18px;padding:5px}.fav.on{color:#ffd166}.empty{padding:35px 18px;text-align:center;color:var(--muted);line-height:1.6}.settings-card{margin-top:18px;padding:18px}.settings-title{font:700 15px Manrope;margin-bottom:5px}.settings-desc{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 13px}.urlrow{display:flex;gap:9px}.urlrow input{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);background:#0d121b;border-radius:9px;color:white;outline:none}.urlrow input:focus{border-color:var(--accent)}.notice{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}.notice.error{color:#ff9ba2}.notice.success{color:var(--good)}.footer{padding:20px 26px;color:#687487;font-size:11px;text-align:center;border-top:1px solid var(--line)}.hidden{display:none!important}.loading{display:inline-block;width:13px;height:13px;border:2px solid #52617a;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:900px){.layout{grid-template-columns:1fr}.list-card{min-height:300px}.channel-list{max-height:420px}.main{padding:18px 14px 30px}.topbar{padding:0 15px}.topmeta{display:none}.welcome{align-items:flex-start;flex-direction:column}.player-wrap{aspect-ratio:16/9}}@media(max-width:480px){.topbar{height:60px}.brand{font-size:19px}.topbar .pill{font-size:11px;padding:7px 9px}.urlrow{flex-direction:column}.urlrow .btn{width:100%}.nowplaying{padding:12px}.status{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand">Stream<span>Hub</span></div>
+  <div class="topmeta">Your personal live TV player</div>
+  <div class="topspacer"></div>
+  <button class="pill" id="refreshBtn" title="Reload playlist">↻ Refresh playlist</button>
+</header>
+<main class="main">
+  <section class="welcome">
+    <div><div class="eyebrow">Live television</div><h1>Find something to watch.</h1><p class="sub">Browse channels from your playlist and start streaming.</p></div>
+    <div class="topmeta" id="channelCount">Playlist not loaded</div>
+  </section>
+  <section class="layout">
+    <div>
+      <div class="player-card">
+        <div class="player-wrap">
+          <video id="video" controls playsinline></video>
+          <div class="placeholder" id="placeholder">
+            <div class="playmark">▶</div><strong>Your screen is ready</strong>
+            <p>Load the playlist below, choose a category, then select a channel to start watching.</p>
+          </div>
+        </div>
+        <div class="nowplaying">
+          <div class="channel-logo" id="currentLogo">TV</div>
+          <div class="nowtext"><strong id="currentName">Nothing playing</strong><small id="currentGroup">Select a channel to begin</small></div>
+          <div class="status" id="playStatus">● Ready</div>
+        </div>
+        <div class="toolbar">
+          <button class="btn" id="stopBtn">■ Stop</button>
+          <button class="btn" id="favoriteCurrentBtn" disabled>☆ Add favorite</button>
+          <button class="btn" id="fullscreenBtn">⛶ Full screen</button>
+        </div>
+      </div>
+      <div class="settings-card">
+        <div class="settings-title">Playlist source</div>
+        <p class="settings-desc">Paste an M3U or M3U8 playlist URL. This starter project is prefilled with the public iptv-org playlist.</p>
+        <div class="urlrow"><input id="playlistUrl" type="url" spellcheck="false" aria-label="M3U playlist URL"><button class="btn primary" id="loadBtn">Load playlist</button></div>
+        <div class="notice" id="message">Ready to load. The playlist is fetched by your browser; very large playlists may take a little time.</div>
+      </div>
+    </div>
+    <aside class="list-card">
+      <div class="list-head"><h2>Channels</h2><input class="search" id="search" placeholder="Search channels…" autocomplete="off"></div>
+      <div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Favorites">★ Favorites</button></div>
+      <div class="channel-list" id="channelList"><div class="empty">Your channels will appear here after loading a playlist.</div></div>
+    </aside>
+  </section>
+</main>
+<footer class="footer">StreamHub is a media player, not a content provider. Only use playlists and streams you are authorized to access.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<script>
+(() => {
+ const DEFAULT_URL = "https://iptv-org.github.io/iptv/index.m3u";
+ const MAX_ROWS = 1500;
+ const $ = id => document.getElementById(id);
+ const video = $("video");
+ let channels = [], selected = null, activeFilter = "All", hls = null, playToken = 0, mediaRecoveries = 0;
+
+ // Read saved data defensively so one corrupted value can't break the whole page.
+ function loadJSON(key, fallback){ try{ const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; }catch(e){ return fallback; } }
+ function save(key, value){ try{ localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value)); }catch(e){} }
+ let favorites = new Set(loadJSON("streamhub_favorites", []));
+ let recent = loadJSON("streamhub_recent", []);
+ let savedUrl = null; try{ savedUrl = localStorage.getItem("streamhub_playlist"); }catch(e){}
+ $("playlistUrl").value = savedUrl || DEFAULT_URL;
+
+ function safeText(v){return String(v || "").replace(/[<>]/g,"").trim();}
+ function parseAttrs(line){
+   const attrs = {};
+   const re = /([\w-]+)="([^"]*)"/g; let m;
+   while((m=re.exec(line))!==null) attrs[m[1].toLowerCase()] = m[2];
+   return attrs;
+ }
+ function parseM3U(text){
+   const lines = text.replace(/^﻿/,"").split(/\r?\n/);
+   const out=[]; let pending=null;
+   for(const raw of lines){
+     const line=raw.trim(); if(!line) continue;
+     if(line.startsWith("#EXTINF")){
+       const comma=line.indexOf(",");
+       const meta=comma>=0?line.slice(0,comma):line;
+       const title=comma>=0?line.slice(comma+1).trim():"Unnamed channel";
+       const a=parseAttrs(meta);
+       pending={name:safeText(title)||"Unnamed channel",group:safeText(a["group-title"])||"Uncategorized",logo:a["tvg-logo"]||"",tvgId:a["tvg-id"]||""};
+     } else if(!line.startsWith("#") && pending){
+       if(/^https?:\/\//i.test(line)){out.push({...pending,url:line,id:out.length});}
+       pending=null;
+     }
+   }
+   return out;
+ }
+ function setMessage(msg,type=""){ $("message").className="notice "+type; $("message").textContent=msg; }
+ function setStatus(s){ $("playStatus").textContent="● "+s; }
+
+ function categories(){
+   const groups=[...new Set(channels.map(c=>c.group))].sort((a,b)=>a.localeCompare(b));
+   const holder=$("filters"); holder.innerHTML="";
+   ["All","Favorites",...groups].forEach(g=>{
+     const b=document.createElement("button"); b.className="filter"+(activeFilter===g?" active":""); b.dataset.filter=g;
+     b.textContent=g==="Favorites"?"★ Favorites":g; b.addEventListener("click",()=>{activeFilter=g;renderFilters();renderChannels();});
+     holder.appendChild(b);
+   });
+ }
+ function renderFilters(){document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===activeFilter));}
+ function makeLogo(c){
+   const d=document.createElement("div");d.className="channel-logo";
+   const initials=(c.name||"TV").slice(0,2).toUpperCase();
+   if(c.logo){const img=document.createElement("img");img.loading="lazy";img.referrerPolicy="no-referrer";img.src=c.logo;img.alt="";img.onerror=()=>{d.textContent=initials;};d.appendChild(img);}
+   else d.textContent=initials;
+   return d;
+ }
+ function renderChannels(){
+   const q=$("search").value.toLowerCase().trim();
+   const shown=channels.filter(c=>(activeFilter==="All"|| (activeFilter==="Favorites"?favorites.has(c.url):c.group===activeFilter)) && (!q||c.name.toLowerCase().includes(q)||c.group.toLowerCase().includes(q)));
+   const list=$("channelList"); list.innerHTML="";
+   if(!channels.length){list.innerHTML='<div class="empty">Your channels will appear here after loading a playlist.</div>';return;}
+   if(!shown.length){list.innerHTML='<div class="empty">No channels found. Try another search or category.</div>';return;}
+   const frag=document.createDocumentFragment();
+   shown.slice(0,MAX_ROWS).forEach(c=>{
+     const row=document.createElement("div");row.className="channel"+(selected?.url===c.url?" selected":"");
+     row.tabIndex=0;row.setAttribute("role","button");row.setAttribute("aria-label","Play "+c.name);
+     row.appendChild(makeLogo(c));
+     const info=document.createElement("div");info.className="channel-info";
+     const name=document.createElement("strong");name.textContent=c.name;
+     const group=document.createElement("small");group.textContent=c.group;
+     info.append(name,group);row.appendChild(info);
+     const fav=document.createElement("button");fav.className="fav"+(favorites.has(c.url)?" on":"");fav.textContent=favorites.has(c.url)?"★":"☆";fav.title="Toggle favorite";
+     fav.addEventListener("click",e=>{e.stopPropagation();toggleFavorite(c);});row.appendChild(fav);
+     row.addEventListener("click",()=>play(c));
+     row.addEventListener("keydown",e=>{if(e.target===row&&(e.key==="Enter"||e.key===" ")){e.preventDefault();play(c);}});
+     frag.appendChild(row);
+   });
+   if(shown.length>MAX_ROWS){
+     const note=document.createElement("div");note.className="list-note";
+     note.textContent="Showing the first "+MAX_ROWS.toLocaleString()+" of "+shown.length.toLocaleString()+" channels. Search or pick a category to narrow the list.";
+     frag.appendChild(note);
+   }
+   list.appendChild(frag);
+ }
+ function toggleFavorite(c){
+   favorites.has(c.url)?favorites.delete(c.url):favorites.add(c.url);
+   save("streamhub_favorites",[...favorites]);
+   $("favoriteCurrentBtn").textContent=selected&&favorites.has(selected.url)?"★ Remove favorite":"☆ Add favorite";
+   renderChannels();
+ }
+ function setCurrent(c){
+   selected=c;$("placeholder").classList.add("hidden");$("currentName").textContent=c.name;$("currentGroup").textContent=c.group;
+   // Keep the id on the new logo, otherwise the next channel change can't find it.
+   const logo=makeLogo(c);logo.id="currentLogo";$("currentLogo").replaceWith(logo);
+   $("favoriteCurrentBtn").disabled=false;$("favoriteCurrentBtn").textContent=favorites.has(c.url)?"★ Remove favorite":"☆ Add favorite";
+   setStatus("Connecting");
+   renderChannels();
+ }
+ function destroyHls(){if(hls){hls.destroy();hls=null;}}
+ function resetVideo(){destroyHls();video.pause();video.removeAttribute("src");video.load();}
+
+ // Decide how to play a URL. Many IPTV streams are HLS even without a ".m3u8" extension
+ // (e.g. ".php?id=…" or extensionless paths), so anything that isn't clearly a plain media file goes to HLS.
+ const PROGRESSIVE=/\.(mp4|m4v|webm|ogv|ogg|mp3|aac|m4a)(\?|#|$)/i;
+ const nativeHls=()=>!!video.canPlayType("application/vnd.apple.mpegurl");
+ function playbackFailed(token,text){
+   if(token!==playToken)return;
+   setStatus("Stream error");setMessage(text,"error");
+ }
+ function streamHint(c){
+   if(location.protocol==="https:"&&/^http:/i.test(c.url))
+     return " This page is served over HTTPS but the stream is plain HTTP, so the browser blocks it (mixed content). Serve StreamHub over http:// on your local network or use an https stream.";
+   return "";
+ }
+ function play(c){
+   const token=++playToken;mediaRecoveries=0;
+   setCurrent(c);resetVideo();
+   recent=[c.url,...recent.filter(u=>u!==c.url)].slice(0,30);save("streamhub_recent",recent);
+   setMessage("Connecting to "+c.name+"…");
+   const generic="This stream could not be played. It may be offline, region-locked, blocked by the provider, or use a format the browser can't play.";
+   if(!PROGRESSIVE.test(c.url)&&window.Hls&&Hls.isSupported()){
+     hls=new Hls({enableWorker:true,lowLatencyMode:false});
+     hls.on(Hls.Events.MANIFEST_PARSED,()=>{if(token===playToken)video.play().catch(()=>{});});
+     hls.on(Hls.Events.ERROR,(_,data)=>{
+       if(token!==playToken||!data.fatal)return;
+       if(data.type===Hls.ErrorTypes.MEDIA_ERROR&&mediaRecoveries<2){mediaRecoveries++;hls.recoverMediaError();return;}
+       destroyHls();
+       // If it wasn't actually HLS (a raw MP4 without an extension, say), try the browser's own player once.
+       if(data.details===Hls.ErrorDetails.MANIFEST_PARSING_ERROR){video.src=c.url;video.play().catch(()=>{});return;}
+       playbackFailed(token,generic+streamHint(c));
+     });
+     hls.loadSource(c.url);hls.attachMedia(video);
+   } else if(!PROGRESSIVE.test(c.url)&&!nativeHls()&&!window.Hls){
+     playbackFailed(token,"The HLS player library didn't load (check your internet connection or ad blocker), so this stream can't be played.");
+   } else {
+     video.src=c.url;video.play().catch(()=>{});
+   }
+ }
+
+ async function loadPlaylist(){
+   const url=$("playlistUrl").value.trim();if(!url){setMessage("Enter a playlist URL first.","error");return;}
+   try{new URL(url);}catch(e){setMessage("That doesn't look like a valid URL.","error");return;}
+   $("loadBtn").disabled=true;$("refreshBtn").disabled=true;$("loadBtn").innerHTML='<span class="loading"></span>Loading';
+   setMessage("Fetching playlist… large playlists can take a minute.");
+   try{
+     const response=await fetch(url,{cache:"no-store"});
+     if(!response.ok)throw new Error("HTTP "+response.status);
+     const body=await response.text();
+     if(!body.trim().startsWith("#EXTM3U"))throw new Error("The response does not look like an M3U playlist.");
+     const parsed=parseM3U(body);
+     if(!parsed.length)throw new Error("No playable channel entries were found in this playlist.");
+     channels=parsed;save("streamhub_playlist",url);activeFilter="All";
+     categories();renderChannels();$("channelCount").textContent=channels.length.toLocaleString()+" channels";
+     setMessage("Loaded "+channels.length.toLocaleString()+" channels from your playlist.","success");
+   }catch(e){
+     const net=/Failed to fetch|NetworkError|Load failed/i.test(e.message);
+     let msg=net?"Could not fetch the playlist. The source may block browser CORS requests, or you may be offline. Try hosting the M3U file on a CORS-enabled source or using a small same-origin backend proxy.":"Could not load playlist: "+safeText(e.message);
+     if(net&&location.protocol==="file:")msg+=" You opened the page as a local file; serve the folder over HTTP instead (see README).";
+     setMessage(msg,"error");
+   }finally{$("loadBtn").disabled=false;$("refreshBtn").disabled=false;$("loadBtn").textContent="Load playlist";}
+ }
+ let searchTimer=null;
+ $("loadBtn").addEventListener("click",loadPlaylist);
+ $("refreshBtn").addEventListener("click",loadPlaylist);
+ $("playlistUrl").addEventListener("keydown",e=>{if(e.key==="Enter")loadPlaylist();});
+ $("search").addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderChannels,150);});
+ $("stopBtn").addEventListener("click",()=>{playToken++;resetVideo();$("placeholder").classList.remove("hidden");$("currentName").textContent="Nothing playing";$("currentGroup").textContent="Select a channel to begin";setStatus("Ready");selected=null;$("favoriteCurrentBtn").disabled=true;$("favoriteCurrentBtn").textContent="☆ Add favorite";renderChannels();});
+ $("favoriteCurrentBtn").addEventListener("click",()=>selected&&toggleFavorite(selected));
+ $("fullscreenBtn").addEventListener("click",()=>{
+   const el=document.querySelector(".player-wrap");
+   if(document.fullscreenElement)document.exitFullscreen();
+   else if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+   else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+   else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+ });
+ video.addEventListener("playing",()=>{if(selected){setStatus("Playing");setMessage("Now playing: "+selected.name,"success");}});
+ video.addEventListener("waiting",()=>{if(selected)setStatus("Buffering");});
+ video.addEventListener("error",()=>{
+   if(!selected||hls||!video.getAttribute("src"))return;
+   playbackFailed(playToken,"Playback failed. The stream may be offline, use an unsupported format (raw MPEG-TS and some codecs don't play in browsers), or block browser playback."+streamHint(selected));
+ });
+ // Automatically load the configured playlist on first visit.
+ loadPlaylist();
+})();
+</script>
+</body>
+</html>
